@@ -629,11 +629,68 @@ footer {
   background: var(--muted); border-radius: 50%;
 }
 
-/* ── RESPONSIVE ── */
+/* ── HAMBURGER MENU ── */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  padding: 8px;
+  background: none;
+  border: none;
+  z-index: 600;
+}
+.hamburger span {
+  display: block;
+  width: 24px;
+  height: 2px;
+  background: var(--text);
+  border-radius: 2px;
+  transition: transform .3s, opacity .3s;
+}
+.hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.hamburger.open span:nth-child(2) { opacity: 0; }
+.hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+.mobile-menu {
+  display: none;
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(7,7,7,.97);
+  z-index: 550;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 40px;
+  opacity: 0;
+  transition: opacity .3s;
+}
+.mobile-menu.open {
+  display: flex;
+  opacity: 1;
+}
+.mobile-menu a {
+  font-family: 'Syne', sans-serif;
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--text);
+  text-decoration: none;
+  letter-spacing: -1px;
+  transition: color .2s;
+}
+.mobile-menu a:hover { color: var(--accent); }
+.mobile-menu .btn-nav {
+  font-size: 16px;
+  padding: 14px 36px;
+  margin-top: 16px;
+}
+
+/* ── TABLET ── */
 @media (max-width: 900px) {
   nav { padding: 22px 24px; }
   nav.stuck { padding: 16px 24px; }
   .nav-links { display: none; }
+  .hamburger { display: flex; }
   section { padding: 80px 24px; }
   #hero { padding: 120px 24px 80px; }
   h1 { letter-spacing: -2px; }
@@ -644,6 +701,65 @@ footer {
   .hero-stats { display: none; }
   footer { flex-direction: column; gap: 24px; text-align: center; }
   .stack-header { flex-direction: column; align-items: flex-start; gap: 12px; }
+  .footer-links { flex-wrap: wrap; justify-content: center; gap: 20px; }
+}
+
+/* ── MOBILE ── */
+@media (max-width: 480px) {
+  nav { padding: 18px 20px; }
+  nav.stuck { padding: 14px 20px; }
+  .btn-nav { display: none; }
+
+  section { padding: 64px 20px; }
+  #hero { padding: 100px 20px 60px; min-height: 100svh; }
+  #stack { padding: 64px 20px; }
+
+  h1 {
+    font-size: clamp(38px, 10vw, 56px);
+    letter-spacing: -1.5px;
+    margin-bottom: 24px;
+  }
+  h2 {
+    font-size: clamp(28px, 8vw, 40px);
+    letter-spacing: -1px;
+  }
+
+  .hero-tag { font-size: 11px; padding: 5px 12px; margin-bottom: 28px; }
+  .hero-sub { font-size: 16px; margin-bottom: 40px; }
+  .hero-actions { flex-direction: column; align-items: flex-start; gap: 20px; }
+  .btn-primary { font-size: 14px; padding: 14px 28px; width: 100%; text-align: center; }
+  .btn-ghost { font-size: 14px; }
+  .scroll-hint { left: 20px; bottom: 24px; }
+
+  .services-grid { grid-template-columns: 1fr; gap: 2px; }
+  .service-card { padding: 32px 24px; }
+
+  .process-grid { grid-template-columns: 1fr; }
+  .process-step { padding: 32px 24px; border-right: none; border-bottom: 1px solid var(--border); }
+  .process-step:last-child { border-bottom: none; }
+  .step-num { font-size: 40px; }
+
+  .why-layout { gap: 40px; }
+  .why-visual { padding: 24px 20px; }
+  .metric-bar-wrap { width: 80px; }
+  .metric-val { font-size: 16px; }
+
+  .h-scroll-card { width: 260px; height: 180px; padding: 24px; }
+  .h-card-title { font-size: 16px; }
+
+  .stack-header { flex-direction: column; align-items: flex-start; gap: 12px; }
+  .stack-pill { padding: 10px 16px; font-size: 13px; }
+
+  #cta { padding: 80px 20px; }
+  #cta h2 { font-size: clamp(32px, 9vw, 48px); letter-spacing: -1.5px; }
+  .cta-sub { font-size: 15px; }
+  .cta-actions { flex-direction: column; align-items: center; gap: 12px; }
+  .btn-primary, .btn-outline { width: 100%; max-width: 320px; text-align: center; }
+
+  footer { padding: 36px 20px; gap: 20px; }
+  .footer-links { gap: 16px; }
+
+  .marquee-item { padding: 0 24px; font-size: 12px; }
 }
 </style>
 </head>
@@ -662,7 +778,19 @@ footer {
     <li><a href="#stack">Stack</a></li>
   </ul>
   <a href="#cta" class="btn-nav">Start a Project</a>
+  <button class="hamburger" id="hamburger" aria-label="Open menu">
+    <span></span><span></span><span></span>
+  </button>
 </nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#services" class="mobile-link">Services</a>
+  <a href="#process" class="mobile-link">Process</a>
+  <a href="#why" class="mobile-link">Why Us</a>
+  <a href="#stack" class="mobile-link">Stack</a>
+  <a href="#cta" class="btn-nav">Start a Project</a>
+</div>
 
 <!-- HERO -->
 <section id="hero">
@@ -1007,7 +1135,7 @@ footer {
   <h2 class="reveal">Ready to build<br><span style="color:var(--accent)">something real?</span></h2>
   <p class="cta-sub reveal">Tell us what you need. We'll tell you how we'll make it happen — clearly, honestly, and on time.</p>
   <div class="cta-actions reveal">
-    <a href="mailto:hello@delvon.io" class="btn-primary">hello@delvon.io</a>
+    <a href="/cdn-cgi/l/email-protection#5139343d3d3e1135343d273e3f7f383e" class="btn-primary"><span class="__cf_email__" data-cfemail="1179747d7d7e5175747d677e7f3f787e">[email&#160;protected]</span></a>
     <a href="#" class="btn-outline">View our work</a>
   </div>
 </section>
@@ -1019,12 +1147,35 @@ footer {
     <a href="#services">Services</a>
     <a href="#process">Process</a>
     <a href="#why">About</a>
-    <a href="mailto:hello@delvon.io">Contact</a>
+    <a href="/cdn-cgi/l/email-protection#4028252c2c2f0024252c362f2e6e292f">Contact</a>
   </div>
   <div class="footer-copy">© 2025 Delvon. All rights reserved.</div>
 </footer>
 
-<script>
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+// Hide custom cursor on touch devices
+if ('ontouchstart' in window || navigator.maxTouchPoints > 0) {
+  document.body.style.cursor = 'auto';
+  document.getElementById('cursor').style.display = 'none';
+  document.getElementById('cursor-ring').style.display = 'none';
+}
+
+// Hamburger menu
+const hamburger = document.getElementById('hamburger');
+const mobileMenu = document.getElementById('mobileMenu');
+hamburger.addEventListener('click', () => {
+  hamburger.classList.toggle('open');
+  mobileMenu.classList.toggle('open');
+  document.body.style.overflow = mobileMenu.classList.contains('open') ? 'hidden' : '';
+});
+mobileMenu.querySelectorAll('a').forEach(link => {
+  link.addEventListener('click', () => {
+    hamburger.classList.remove('open');
+    mobileMenu.classList.remove('open');
+    document.body.style.overflow = '';
+  });
+});
+
 // Custom cursor
 const cursor = document.getElementById('cursor');
 const ring = document.getElementById('cursor-ring');
@@ -1074,12 +1225,20 @@ const observer = new IntersectionObserver(entries => {
   entries.forEach(e => {
     if (e.isIntersecting) {
       e.target.classList.add('visible');
-      // animate metric bars
       e.target.querySelectorAll('.metric-bar').forEach(b => b.classList.add('animated'));
+      observer.unobserve(e.target);
     }
   });
-}, { threshold: 0.12 });
+}, { threshold: 0, rootMargin: '0px 0px -60px 0px' });
 reveals.forEach(r => observer.observe(r));
+
+// Fallback: if IntersectionObserver never fires (e.g. hidden tab), reveal all after 2s
+setTimeout(() => {
+  document.querySelectorAll('.reveal:not(.visible)').forEach(el => {
+    el.classList.add('visible');
+    el.querySelectorAll('.metric-bar').forEach(b => b.classList.add('animated'));
+  });
+}, 2000);
 
 // Also observe why-right for metric bars
 const whyRight = document.querySelector('.why-right');
@@ -1090,7 +1249,7 @@ if (whyRight) {
         e.target.querySelectorAll('.metric-bar').forEach(b => b.classList.add('animated'));
       }
     });
-  }, { threshold: 0.3 });
+  }, { threshold: 0, rootMargin: '0px 0px -40px 0px' });
   barObs.observe(whyRight);
 }
 
@@ -1127,14 +1286,22 @@ drift();
 window.addEventListener('wheel', () => {
   window._hScrolling = true;
   clearTimeout(window._hScrollTimer);
-  window._hScrollTimer = setTimeout(() => { window._hScrolling = false; }, 1500);
-});
+  window._hScrollTimer = setTimeout(() => { window._hScrolling = false; }, 300);
+}, { passive: true });
 
-// Parallax on hero orb
-window.addEventListener('scroll', () => {
-  const orb = document.querySelector('.hero-orb');
-  if (orb) orb.style.transform = `translateY(${window.scrollY * 0.15}px)`;
-});
-</script>
-</body>
-</html>
+// Touch swipe for horizontal scroll on mobile
+let touchStartX = 0;
+htrack.addEventListener('touchstart', e => { touchStartX = e.touches[0].clientX; }, { passive: true });
+htrack.addEventListener('touchmove', e => {
+  const dx = touchStartX - e.touches[0].clientX;
+  touchStartX = e.touches[0].clientX;
+  hPos -= dx * 1.2;
+  const maxScroll = -(htrack.scrollWidth / 2);
+  hPos = Math.max(maxScroll, Math.min(0, hPos));
+  htrack.style.transform = `translateX(${hPos}px)`;
+  window._hScrolling = true;
+  clearTimeout(window._hScrollTimer);
+  window._hScrollTimer = setTimeout(() => { window._hScrolling = false; }, 300);
+}, { passive: true });
+
+</script></body></html>
