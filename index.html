@@ -417,9 +417,9 @@ h3 {
 /* ── WHY DELVON ── */
 #why { background: var(--bg); }
 .why-layout {
-  display: grid; grid-template-columns: 1fr 1fr;
+  display: grid; grid-template-columns: 1fr;
   gap: 80px; align-items: center;
-  margin-top: 64px;
+  margin-top: 64px; max-width: 720px;
 }
 .why-left h2 { margin-bottom: 24px; }
 .why-left p {
@@ -1026,49 +1026,7 @@ footer {
       </div>
     </div>
 
-    <div class="why-right reveal reveal-delay-2">
-      <div class="why-visual">
-        <div class="metric-row">
-          <div>
-            <div class="metric-label">On-time delivery</div>
-          </div>
-          <div class="metric-bar-wrap">
-            <div class="metric-bar" style="width:95%"></div>
-          </div>
-          <div class="metric-val"><span class="accent">95</span>%</div>
-        </div>
-        <div class="metric-row">
-          <div>
-            <div class="metric-label">Client satisfaction</div>
-          </div>
-          <div class="metric-bar-wrap">
-            <div class="metric-bar" style="width:98%"></div>
-          </div>
-          <div class="metric-val"><span class="accent">98</span>%</div>
-        </div>
-        <div class="metric-row">
-          <div>
-            <div class="metric-label">Projects with dedicated lead</div>
-          </div>
-          <div class="metric-bar-wrap">
-            <div class="metric-bar" style="width:100%"></div>
-          </div>
-          <div class="metric-val"><span class="accent">100</span>%</div>
-        </div>
-        <div class="metric-row">
-          <div>
-            <div class="metric-label">Average turnaround</div>
-          </div>
-          <div class="metric-val" style="font-size:16px"><span class="accent">2</span> weeks</div>
-        </div>
-        <div class="metric-row">
-          <div>
-            <div class="metric-label">Team disciplines covered</div>
-          </div>
-          <div class="metric-val" style="font-size:16px"><span class="accent">2</span> core services</div>
-        </div>
-      </div>
-    </div>
+
   </div>
 </section>
 
@@ -1124,56 +1082,48 @@ footer {
   <div class="footer-copy">© 2025 Delvon. All rights reserved.</div>
 </footer>
 
-<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+<script>
 // Hide custom cursor on touch devices
+const cursor = document.getElementById('cursor');
+const ring = document.getElementById('cursor-ring');
 if ('ontouchstart' in window || navigator.maxTouchPoints > 0) {
   document.body.style.cursor = 'auto';
-  document.getElementById('cursor').style.display = 'none';
-  document.getElementById('cursor-ring').style.display = 'none';
+  if (cursor) cursor.style.display = 'none';
+  if (ring) ring.style.display = 'none';
 }
 
 // Custom cursor
-const cursor = document.getElementById('cursor');
-const ring = document.getElementById('cursor-ring');
 let mx = 0, my = 0, rx = 0, ry = 0;
-
 document.addEventListener('mousemove', e => {
   mx = e.clientX; my = e.clientY;
-  cursor.style.left = mx + 'px';
-  cursor.style.top = my + 'px';
+  if (cursor) { cursor.style.left = mx + 'px'; cursor.style.top = my + 'px'; }
 });
-
 function animRing() {
   rx += (mx - rx) * 0.12;
   ry += (my - ry) * 0.12;
-  ring.style.left = rx + 'px';
-  ring.style.top = ry + 'px';
+  if (ring) { ring.style.left = rx + 'px'; ring.style.top = ry + 'px'; }
   requestAnimationFrame(animRing);
 }
 animRing();
 
 document.querySelectorAll('a, button, .service-card, .stack-pill, .process-step').forEach(el => {
   el.addEventListener('mouseenter', () => {
-    cursor.style.width = '14px';
-    cursor.style.height = '14px';
-    ring.style.width = '50px';
-    ring.style.height = '50px';
-    ring.style.borderColor = 'rgba(198,241,53,.6)';
+    if (cursor) { cursor.style.width = '14px'; cursor.style.height = '14px'; }
+    if (ring) { ring.style.width = '50px'; ring.style.height = '50px'; ring.style.borderColor = 'rgba(198,241,53,.6)'; }
   });
   el.addEventListener('mouseleave', () => {
-    cursor.style.width = '8px';
-    cursor.style.height = '8px';
-    ring.style.width = '32px';
-    ring.style.height = '32px';
-    ring.style.borderColor = 'rgba(198,241,53,.35)';
+    if (cursor) { cursor.style.width = '8px'; cursor.style.height = '8px'; }
+    if (ring) { ring.style.width = '32px'; ring.style.height = '32px'; ring.style.borderColor = 'rgba(198,241,53,.35)'; }
   });
 });
 
 // Sticky nav
 const nav = document.getElementById('nav');
-window.addEventListener('scroll', () => {
-  nav.classList.toggle('stuck', window.scrollY > 60);
-});
+if (nav) {
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('stuck', window.scrollY > 60);
+  });
+}
 
 // Scroll reveal
 const reveals = document.querySelectorAll('.reveal');
@@ -1181,83 +1131,67 @@ const observer = new IntersectionObserver(entries => {
   entries.forEach(e => {
     if (e.isIntersecting) {
       e.target.classList.add('visible');
-      e.target.querySelectorAll('.metric-bar').forEach(b => b.classList.add('animated'));
       observer.unobserve(e.target);
     }
   });
 }, { threshold: 0, rootMargin: '0px 0px -60px 0px' });
 reveals.forEach(r => observer.observe(r));
 
-// Fallback: if IntersectionObserver never fires (e.g. hidden tab), reveal all after 2s
+// Fallback: reveal all after 2s in case observer doesn't fire
 setTimeout(() => {
-  document.querySelectorAll('.reveal:not(.visible)').forEach(el => {
-    el.classList.add('visible');
-    el.querySelectorAll('.metric-bar').forEach(b => b.classList.add('animated'));
-  });
+  document.querySelectorAll('.reveal:not(.visible)').forEach(el => el.classList.add('visible'));
 }, 2000);
-
-// Also observe why-right for metric bars
-const whyRight = document.querySelector('.why-right');
-if (whyRight) {
-  const barObs = new IntersectionObserver(entries => {
-    entries.forEach(e => {
-      if (e.isIntersecting) {
-        e.target.querySelectorAll('.metric-bar').forEach(b => b.classList.add('animated'));
-      }
-    });
-  }, { threshold: 0, rootMargin: '0px 0px -40px 0px' });
-  barObs.observe(whyRight);
-}
 
 // Horizontal scroll on mouse wheel for h-scroll section
 const htrack = document.getElementById('hscroll');
-let hPos = 0;
 const hSection = document.querySelector('.h-scroll-section');
+let hPos = 0;
 
-window.addEventListener('wheel', e => {
-  const rect = hSection.getBoundingClientRect();
-  if (rect.top < window.innerHeight && rect.bottom > 0) {
-    hPos -= e.deltaY * 0.6;
+if (htrack && hSection) {
+  window.addEventListener('wheel', e => {
+    const rect = hSection.getBoundingClientRect();
+    if (rect.top < window.innerHeight && rect.bottom > 0) {
+      hPos -= e.deltaY * 0.6;
+      const maxScroll = -(htrack.scrollWidth / 2);
+      hPos = Math.max(maxScroll, Math.min(0, hPos));
+      htrack.style.transform = `translateX(${hPos}px)`;
+    }
+  }, { passive: true });
+
+  // Auto-drift horizontal scroll when not interacting
+  let driftPos = 0;
+  function drift() {
+    driftPos -= 0.5;
+    const half = -(htrack.scrollWidth / 2);
+    if (driftPos <= half) driftPos = 0;
+    if (!window._hScrolling) {
+      htrack.style.transform = `translateX(${driftPos}px)`;
+      hPos = driftPos;
+    }
+    requestAnimationFrame(drift);
+  }
+  drift();
+
+  window.addEventListener('wheel', () => {
+    window._hScrolling = true;
+    clearTimeout(window._hScrollTimer);
+    window._hScrollTimer = setTimeout(() => { window._hScrolling = false; }, 300);
+  }, { passive: true });
+
+  // Touch swipe for horizontal scroll on mobile
+  let touchStartX = 0;
+  htrack.addEventListener('touchstart', e => { touchStartX = e.touches[0].clientX; }, { passive: true });
+  htrack.addEventListener('touchmove', e => {
+    const dx = touchStartX - e.touches[0].clientX;
+    touchStartX = e.touches[0].clientX;
+    hPos -= dx * 1.2;
     const maxScroll = -(htrack.scrollWidth / 2);
     hPos = Math.max(maxScroll, Math.min(0, hPos));
     htrack.style.transform = `translateX(${hPos}px)`;
-  }
-}, { passive: true });
-
-// Auto-drift horizontal scroll when not interacting
-let drifting = false;
-let driftPos = 0;
-function drift() {
-  driftPos -= 0.5;
-  const half = -(htrack.scrollWidth / 2);
-  if (driftPos <= half) driftPos = 0;
-  if (!window._hScrolling) {
-    htrack.style.transform = `translateX(${driftPos}px)`;
-    hPos = driftPos;
-  }
-  requestAnimationFrame(drift);
+    window._hScrolling = true;
+    clearTimeout(window._hScrollTimer);
+    window._hScrollTimer = setTimeout(() => { window._hScrolling = false; }, 300);
+  }, { passive: true });
 }
-drift();
-
-window.addEventListener('wheel', () => {
-  window._hScrolling = true;
-  clearTimeout(window._hScrollTimer);
-  window._hScrollTimer = setTimeout(() => { window._hScrolling = false; }, 300);
-}, { passive: true });
-
-// Touch swipe for horizontal scroll on mobile
-let touchStartX = 0;
-htrack.addEventListener('touchstart', e => { touchStartX = e.touches[0].clientX; }, { passive: true });
-htrack.addEventListener('touchmove', e => {
-  const dx = touchStartX - e.touches[0].clientX;
-  touchStartX = e.touches[0].clientX;
-  hPos -= dx * 1.2;
-  const maxScroll = -(htrack.scrollWidth / 2);
-  hPos = Math.max(maxScroll, Math.min(0, hPos));
-  htrack.style.transform = `translateX(${hPos}px)`;
-  window._hScrolling = true;
-  clearTimeout(window._hScrollTimer);
-  window._hScrollTimer = setTimeout(() => { window._hScrolling = false; }, 300);
-}, { passive: true });
 
 </script></body></html>
